@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════
+   Sensor Card
+   ═══════════════════════════════════════════ */
+.sensor-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.sensor-card:nth-child(1) { animation-delay: 0.1s; }
+.sensor-card:nth-child(2) { animation-delay: 0.2s; }
+.sensor-card:nth-child(3) { animation-delay: 0.3s; }
+.sensor-card:nth-child(4) { animation-delay: 0.4s; }
+
+.sensor-card.online {
+  border-color: color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+.sensor-card.online:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35),
+              0 0 20px color-mix(in srgb, var(--card-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+
+.sensor-card.offline {
+  opacity: 0.55;
+}
+
+/* Accent glow at top */
+.sensor-card-glow {
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--card-accent);
+  border-radius: 0 0 4px 4px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.sensor-card.online .sensor-card-glow {
+  opacity: 0.6;
+  box-shadow: 0 2px 12px var(--card-accent);
+}
+
+/* ═══════ Header ═══════ */
+.sensor-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.sensor-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sensor-card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.sensor-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.sensor-card-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Badge */
+.sensor-card-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.sensor-card-badge.online {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--color-online);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.sensor-card-badge.offline {
+  background: rgba(71, 85, 105, 0.15);
+  color: var(--text-muted);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+.sensor-card-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sensor-card-badge.online .sensor-card-badge-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ═══════ Offline Overlay ═══════ */
+.sensor-card-offline-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.sensor-card-offline-icon {
+  font-size: 1.8rem;
+  opacity: 0.4;
+}
+
+/* ═══════ Body ═══════ */
+.sensor-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.sensor-card-data {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ═══════ Metrics ═══════ */
+.sensor-card-metrics {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sensor-card-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+.metric-unit {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 3px;
+}
+
+/* ═══════ Responsive ═══════ */
+@media (max-width: 640px) {
+  .sensor-card {
+    padding: 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .sensor-card-data {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sensor-card-icon {
+    font-size: 1.2rem;
+  }
+
+  .metric-value {
+    font-size: 1rem;
+  }
+}
